@@ -1,6 +1,6 @@
 # Panduan AI Coding Agent WPiTV
 
-Baseline handover: **25 November 2026**, branch `rebuild/wpitv-clean`. Berlaku untuk Codex, Google Antigravity, dan agent lain yang bekerja pada repository ini. Jika alat tidak memuat AGENTS.md otomatis, baca berkas ini secara eksplisit sebelum bekerja.
+Baseline handover: **25 November 2026**, branch `rebuild/wpitv-clean`. Berlaku untuk Codex, Google Antigravity, dan agent lain yang bekerja pada repository ini. Jika alat tidak memuat AGENTS.md otomatis, baca berkas ini secara eksplisit sebelum bekerja. Claude Code memuatnya melalui `CLAUDE.md`. Status terkini (15 Desember 2026) ada di bagian atas DEVELOPMENT_STATUS.
 
 ## Mulai dari sini
 
@@ -35,7 +35,7 @@ Baseline handover: **25 November 2026**, branch `rebuild/wpitv-clean`. Berlaku u
 - Jangan menjalankan migration, SQL manual, provisioning, demo seeder, atau mutasi data tanpa scope/target yang diotorisasi. Handover ini tidak memberi izin tersebut.
 - Untuk inspeksi gunakan metadata `information_schema`/`SHOW CREATE TABLE` dalam transaksi read-only, lalu rollback. Ambil data minimum dan jangan mengekspor data pribadi.
 - Migration repository tidak membangun seluruh schema legacy/Equipment/Social. Ledger migration sumber mengandung riwayat berkas yang tidak ada di branch; jangan merekonstruksi atau menghapusnya otomatis.
-- SQL `database/sql/social_media_phase1.sql` masih pending pada snapshot handover. Review kondisi target, backup, dan buktikan di clone sebelum penerapan yang diotorisasi; skrip bukan idempotent.
+- SQL `database/sql/social_media_phase1.sql` pending pada snapshot handover 25 November dan sudah tersedia di DB lokal per 26 November; untuk DB target lain tetap pending. Review kondisi target, backup, dan buktikan di clone sebelum penerapan yang diotorisasi; skrip bukan idempotent.
 - Tes database memerlukan clone disetujui, akun terbatas, manifest dan storage terisolasi. Jangan melemahkan `TestingDatabaseGuard`, `TestEnvironment`, atau `ReleaseConcurrencyGuard` agar tes lewat.
 - Jangan menjalankan smoke rollback Equipment pada DB aplikasi untuk pekerjaan rutin: rollback tetap dapat menggeser AUTO_INCREMENT. Keberadaan skrip bukan izin menjalankannya.
 - Foto Equipment dan lampiran Monthly tetap privat di `storage/app/private`, dilayani controller berizin. Jangan membuat symlink publik, menghapus bukti lama, atau mempublikasikan backup/ledger.
