@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Support\AgendaLiveGuard;
 use App\Support\EquipmentPermissions;
 use App\Support\TestingDatabaseGuard;
+use Carbon\CarbonImmutable;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Gate;
 use Illuminate\Support\Facades\URL;
 use Illuminate\Support\ServiceProvider;
@@ -30,6 +32,9 @@ class AppServiceProvider extends ServiceProvider
     public function boot(): void
     {
         TestingDatabaseGuard::assertSafe($this->app);
+        // Antarmuka berbahasa Indonesia: nama hari dan bulan tidak bergantung pada APP_LOCALE.
+        Carbon::setLocale('id');
+        CarbonImmutable::setLocale('id');
         foreach (['manage' => 'managers', 'review' => 'reviewers'] as $action => $group) {
             Gate::define('social.'.$action, fn (User $user) => $user->status && $user->canAccessAdmin()
                 && in_array((string) $user->id, config('social-media.'.$group), true));

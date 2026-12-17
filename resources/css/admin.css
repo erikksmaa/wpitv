@@ -139,6 +139,11 @@ body {
     padding: 0 1rem 1.5rem;
 }
 
+#sidebar .sidebar-menu .menu {
+    margin-top: 0.75rem;
+    padding: 0;
+}
+
 #sidebar .sidebar-title {
     color: #94a3b8;
     font-size: 0.65rem;
@@ -176,8 +181,29 @@ body {
 #sidebar .sidebar-item .sidebar-link i {
     color: inherit;
     font-size: 1rem;
+    flex: 0 0 1.3rem;
     margin-right: 0.72rem;
+    text-align: center;
     width: 1.3rem;
+}
+
+#sidebar .sidebar-item .sidebar-link span {
+    flex: 1 1 auto;
+    margin-left: 0;
+    min-width: 0;
+}
+
+#sidebar .sidebar-item.has-sub > .sidebar-link::after {
+    flex: 0 0 20px;
+    height: 20px;
+    line-height: 0;
+    margin-left: 0.5rem;
+    position: static;
+    transition: transform 160ms ease;
+}
+
+#sidebar .sidebar-item.has-sub:has(> .submenu-open) > .sidebar-link::after {
+    transform: rotate(180deg);
 }
 
 #sidebar .sidebar-item.active > .sidebar-link {
@@ -188,13 +214,14 @@ body {
 }
 
 #sidebar .submenu {
-    padding: 0.3rem 0 0.2rem 2.9rem;
+    padding: 0 0 0 2.35rem;
 }
 
 #sidebar .submenu .submenu-link {
     border-radius: 8px;
     color: #94a3b8;
     font-size: 0.8rem;
+    letter-spacing: 0;
     padding: 0.52rem 0.6rem;
 }
 

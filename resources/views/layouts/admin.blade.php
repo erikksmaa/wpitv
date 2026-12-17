@@ -57,47 +57,7 @@
 
                         @include('components.admin.role-navigation')
 
-                        @can('social.view')
-                            <li class="sidebar-title">Media Sosial</li>
-                            <li class="sidebar-item has-sub {{ request()->routeIs('admin.social.*') ? 'active' : '' }}">
-                                <a href="#" class="sidebar-link"><i class="bi bi-share"></i><span>Media Sosial</span></a>
-                                <ul class="submenu {{ request()->routeIs('admin.social.*') ? 'submenu-open' : '' }}">
-                                    @foreach(['accounts'=>'Akun Media Sosial','posts'=>'Publikasi Konten','reports'=>'Laporan Bulanan'] as $key => $label)
-                                        <li class="submenu-item {{ request()->routeIs('admin.social.'.$key) ? 'active' : '' }}"><a class="submenu-link" href="{{ route('admin.social.'.$key) }}">{{ $label }}</a></li>
-                                    @endforeach
-                                </ul>
-                            </li>
-                        @endcan
-
-                        @can('equipment.inventory.view')
-                            <li class="sidebar-title">Peralatan</li>
-                            @php($inventoryActive = request()->routeIs('admin.inventory.*'))
-                            <li class="sidebar-item has-sub {{ $inventoryActive ? 'active' : '' }}">
-                                <a href="#" class="sidebar-link"><i class="bi bi-box-seam"></i><span>Inventaris</span></a>
-                                <ul class="submenu {{ $inventoryActive ? 'submenu-open' : '' }}">
-                                    @foreach(['categories'=>'Kategori','equipment'=>'Peralatan','activity'=>'Riwayat Aktivitas'] as $item => $label)
-                                        @if($item !== 'activity' || auth()->user()->can('equipment.audit.view'))
-                                            @php($current = request()->routeIs('admin.inventory.'.$item))
-                                            <li class="submenu-item {{ $current ? 'active' : '' }}">
-                                                <a href="{{ route('admin.inventory.'.$item) }}" class="submenu-link" @if($current) aria-current="page" @endif>{{ $label }}</a>
-                                            </li>
-                                        @endif
-                                    @endforeach
-                                </ul>
-                            </li>
-                        @endcan
-
-                        @can('equipment.report.view')
-                            <li class="sidebar-item {{ request()->routeIs('admin.equipment-reports.*') ? 'active' : '' }}">
-                                <a href="{{ route('admin.equipment-reports.index') }}" class="sidebar-link"><i class="bi bi-bar-chart"></i><span>Laporan Peralatan</span></a>
-                            </li>
-                        @endcan
-                        @can('equipment.loan.view')
-                            <li class="sidebar-item {{ request()->routeIs('admin.equipment-loans.*') ? 'active' : '' }}">
-                                <a href="{{ route('admin.equipment-loans.index') }}" class="sidebar-link"><i class="bi bi-arrow-left-right"></i><span>Peminjaman Peralatan</span></a>
-                            </li>
-                        @endcan
-
+                        <li class="sidebar-title">Akun</li>
                         <li class="sidebar-item">
                             <form method="POST" action="{{ route('logout') }}" id="logout-form" data-admin-confirm="logout">
                                 @csrf

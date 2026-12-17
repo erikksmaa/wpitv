@@ -439,7 +439,7 @@
                                     </div>
                                     @if($member->groups->first())
                                         <span
-                                            class="inline-block text-[10px] font-semibold tracking-wider uppercase text-brand-cyan bg-brand-cyan/15 px-2 py-0.5 rounded-full mt-1">
+                                            class="inline-block text-[11px] font-semibold tracking-wider uppercase text-sky-300 bg-brand-cyan/15 px-2 py-0.5 rounded-full mt-1">
                                             {{ $member->groups->first()->name }}
                                         </span>
                                     @endif

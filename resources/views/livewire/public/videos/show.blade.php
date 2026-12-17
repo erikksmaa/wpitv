@@ -133,10 +133,10 @@
                                 loading="lazy"
                             >
                             <div class="min-w-0 flex-1">
-                                <span class="text-[10px] font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-cyan block mb-0.5">Program Acara</span>
-                                <h3 class="font-heading font-bold text-sm text-[var(--text-primary)] truncate mb-1">
+                                <span class="text-[11px] font-semibold uppercase tracking-wider text-brand-blue dark:text-brand-cyan block mb-0.5">Program Acara</span>
+                                <h2 class="font-heading font-bold text-sm text-[var(--text-primary)] truncate mb-1">
                                     {{ $video->program->name }}
-                                </h3>
+                                </h2>
                                 <a href="{{ route('program.show', $video->program->slug) }}" class="text-xs text-brand-blue dark:text-brand-cyan hover:underline font-semibold inline-flex items-center gap-1">
                                     Jelajahi Program &rarr;
                                 </a>
@@ -166,13 +166,13 @@
                                         >
                                     </div>
                                     <div class="min-w-0 flex-1">
-                                        <span class="text-[10px] text-brand-blue dark:text-brand-cyan font-semibold uppercase truncate block mb-0.5">
+                                        <span class="text-[11px] text-brand-blue dark:text-brand-cyan font-semibold uppercase truncate block mb-0.5">
                                             {{ $rel->program?->name ?? 'WPiTV' }}
                                         </span>
                                         <h3 class="font-heading font-semibold text-xs text-[var(--text-primary)] leading-snug line-clamp-2 group-hover:text-brand-blue transition-colors mb-1">
                                             {{ $rel->title }}
                                         </h3>
-                                        <span class="text-[10px] text-[var(--text-faint)] block">
+                                        <span class="text-[11px] text-[var(--text-faint)] block">
                                             {{ $rel->air_date ? $rel->air_date->isoFormat('D MMM Y') : '' }}
                                         </span>
                                     </div>

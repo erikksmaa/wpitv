@@ -1,6 +1,6 @@
 # Roadmap Lanjutan WPiTV
 
-Baseline **25 November 2026**, `rebuild/wpitv-clean`. Ini prioritas pekerjaan tersisa berdasarkan [status aktual](DEVELOPMENT_STATUS.md), bukan izin DDL/deploy atau daftar fitur untuk dibangun ulang.
+Baseline **25 November 2026**, diperbarui **15 Desember 2026**, `rebuild/wpitv-clean` (HEAD `d54f47a`). Ini prioritas pekerjaan tersisa berdasarkan [status aktual](DEVELOPMENT_STATUS.md), bukan izin DDL/deploy atau daftar fitur untuk dibangun ulang.
 
 ## Phase yang sudah diimplementasikan
 
@@ -23,7 +23,7 @@ Baseline **25 November 2026**, `rebuild/wpitv-clean`. Ini prioritas pekerjaan te
 
 ### P0 — Menyelesaikan kesiapan Media Sosial
 
-Pekerjaan: review `database/sql/social_media_phase1.sql` terhadap schema target; siapkan backup/clone dan rencana pemulihan pada scope yang disetujui. Terapkan hanya setelah ada otorisasi terpisah. Tetapkan manager/reviewer berbeda secara privat; periksa kebutuhan UI followers/koreksi sebelum menambah fitur.
+Status 15 Desember: schema Social sudah tersedia di DB lokal (26 November); yang tersisa adalah konfigurasi reviewer dan UAT MySQL. Untuk DB target lain, review `database/sql/wpitv_social_and_live_schema.sql` terhadap schema target; siapkan backup/clone dan rencana pemulihan pada scope yang disetujui. Terapkan hanya setelah ada otorisasi terpisah. Tetapkan manager/reviewer berbeda secara privat; periksa kebutuhan UI followers/koreksi sebelum menambah fitur.
 
 Acceptance criteria:
 

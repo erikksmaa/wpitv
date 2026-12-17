@@ -4,6 +4,8 @@ namespace App\Support;
 
 use App\Models\LiveStream;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\QueryException;
+use Illuminate\Support\Facades\Cache;
 
 /** Public projection: never hydrate actors, audit, or operational reasons. */
 final class PublicLiveStreams
@@ -26,6 +28,16 @@ final class PublicLiveStreams
                 'manualProgram' => fn ($q) => $q->where('status', true)->select('id', 'name', 'slug'),
                 'archiveVideo:id,title,youtube_id',
             ]);
+    }
+
+    /** Penanda siaran untuk navigasi; tidak boleh menggagalkan halaman publik. */
+    public static function isOnAir(): bool
+    {
+        try {
+            return Cache::remember('wpitv.public_on_air', 30, fn () => LiveStream::publicVisible()->where('live_streams.status', 'live')->exists());
+        } catch (QueryException) {
+            return false;
+        }
     }
 
     public static function archive(Builder $query): Builder

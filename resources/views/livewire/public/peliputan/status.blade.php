@@ -38,7 +38,7 @@
                             <!-- Kode Pengajuan -->
                             <div>
                                 <label for="submission_code" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
-                                    Kode Pengajuan <span class="text-red-500">*</span>
+                                    Kode Pengajuan <span class="text-red-600 dark:text-red-400">*</span>
                                 </label>
                                 <input 
                                     type="text" 
@@ -48,14 +48,14 @@
                                     class="w-full px-3.5 py-2.5 bg-[var(--bg)] border @error('submission_code') border-red-500 @else border-[var(--border)] @enderror rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-faint)] font-mono uppercase focus:outline-none focus:border-brand-blue transition-colors"
                                 >
                                 @error('submission_code')
-                                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                                    <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
 
                             <!-- Kontak Verifikasi -->
                             <div>
                                 <label for="phone" class="block text-xs font-semibold text-[var(--text-secondary)] mb-1.5">
-                                    Nomor WhatsApp / Telepon <span class="text-red-500">*</span>
+                                    Nomor WhatsApp / Telepon <span class="text-red-600 dark:text-red-400">*</span>
                                 </label>
                                 <input 
                                     type="text" 
@@ -67,7 +67,7 @@
                                     class="w-full px-3.5 py-2.5 bg-[var(--bg)] border @error('phone') border-red-500 @else border-[var(--border)] @enderror rounded-lg text-sm text-[var(--text-primary)] placeholder-[var(--text-faint)] focus:outline-none focus:border-brand-blue transition-colors"
                                 >
                                 @error('phone')
-                                    <p class="text-xs text-red-500 mt-1">{{ $message }}</p>
+                                    <p class="text-xs text-red-600 dark:text-red-400 mt-1">{{ $message }}</p>
                                 @enderror
                             </div>
                         </div>

@@ -89,6 +89,17 @@ class RoleAuthorizationTest extends TestCase
         }
     }
 
+    public function test_navigation_orders_daily_work_before_administration(): void
+    {
+        $titles = fn (string $role) => collect(app(AdminNavigation::class)->sections($this->actor($role)))
+            ->pluck('title')->unique()->values()->all();
+        $shared = ['Operasional', 'Konten & Publikasi', 'Peralatan', 'Tim & Organisasi'];
+        $this->assertSame([...$shared, 'Administrasi'], $titles(User::ROLE_SUPER_ADMIN));
+        $this->assertSame($shared, $titles(User::ROLE_PRODUCTION));
+        $this->assertSame(['Editorial'], $titles(User::ROLE_NEWS));
+        $this->assertSame(['Program Acara', 'TV Club'], $titles(User::ROLE_TVCLUB));
+    }
+
     public function test_rendered_sidebar_is_responsibility_oriented_and_has_no_read_only_badges(): void
     {
         $cases = [

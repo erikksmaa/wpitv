@@ -1,8 +1,24 @@
 # Status Pengembangan WPiTV
 
+## Ringkasan terkini (15 Desember 2026)
+
+Bagian ini merangkum keadaan terbaru. Bagian di bawahnya adalah catatan verifikasi 25–26 November yang dipertahankan sebagai riwayat; jika bertentangan, ringkasan ini dan pembaruan bertanggal paling akhir yang berlaku.
+
+- **Branch kerja**: `rebuild/wpitv-clean`, HEAD `d54f47a` (26 November 2026, `Rebuild WPiTV modules and refresh project documentation`), sama dengan `origin/rebuild/wpitv-clean`. Seluruh perubahan lokal 24–26 November (Equipment polish, Social, Pengaturan Website, bahasa admin/publik, penghapusan Aktivitas Bulanan, dokumentasi) sudah masuk commit ini.
+- **Branch lain**: `main` (`9a35b67`, 2 September) adalah versi sebelum rebuild dan tertinggal 5 commit; belum di-merge. `docs/english-readme` (remote, 6 Desember) hanya menulis ulang README berbahasa Inggris di atas `main`. `archive/failed-equipment-20261121` adalah arsip, jangan dipakai sebagai fallback. `master` (commit awal terpisah) dan `codex/clean-live-monthly-release` (lokal, sama dengan `main`) tidak berisi pekerjaan baru.
+- **Schema Media Sosial di DB lokal**: per catatan 26 November, `tvclub_social_reports`, CHECK empat platform dan URL nullable sudah tersedia. Tabel "belum diterapkan pada DB" di bawah adalah kondisi 25 November dan sudah tidak berlaku untuk DB lokal; untuk DB target lain (staging/production) skrip `database/sql/wpitv_social_and_live_schema.sql` tetap perlu direview dan diterapkan dengan otorisasi.
+- **Masih pending configuration**: `SOCIAL_MEDIA_REVIEWER_IDS` belum diatur, sehingga laporan bulanan Media Sosial belum bisa disetujui.
+- **Belum diverifikasi**: status penerapan `database/sql/website_settings_and_social_integration.sql` (`wpitv_settings`, `wpitv_setting_events`, `show_on_website`, `display_order`) pada DB lokal; runtime dirancang tetap aman sebelum maupun sesudah impor. Periksa metadata read-only sebelum mengklaim statusnya.
+- **Polish UI publik (16 Desember 2026)**: implemented. Navigasi bawah ponsel (≤768px: Beranda, Tayangan, Live, Berita, Menu), panel menu bersama dengan tombol burger (769–1199px), statistik pengunjung dipindah ke akhir footer pada ponsel, tema diterapkan sebelum render (`public/js/public-theme-init.js`), token kontras `--link`/`--text-muted`/`--text-faint`, ukuran teks minimum 11px, dan nama bulan/hari Carbon selalu Indonesia (juga berlaku di admin). Diperiksa dengan Chrome headless pada 20 halaman publik, lebar 320–1366px, terang/gelap; `npm run build` lulus. Unit test: 218 lulus, 183 ditolak `TestingDatabaseGuard` karena clone `wpitv_rebuild_testing` belum ada. Belum diperiksa: detail Live dan halaman pengajuan berhasil (tidak ada data), perangkat fisik/Safari. Belum ready for use.
+- **Terakhir lulus (26 November)**: 141 unit test / 371 assertion, `php artisan view:cache`, `npm run build`. Feature/DB test menunggu clone `wpitv_rebuild_testing`. Belum ada deploy production, UAT, maupun klaim ready for use.
+- **Sidebar admin (16 Desember 2026)**: implemented. Seluruh menu selain Dashboard dan Keluar kini disusun di `AdminNavigation` per peran: Operasional, Konten & Publikasi, Peralatan, Tim & Organisasi, lalu Administrasi (khusus Super Admin). Gate/policy tidak berubah; label satu baris dan chevron sejajar. Diperiksa lewat render empat peran dengan pengguna di memori tanpa DB serta browser desktop; `RoleAuthorizationTest` (termasuk tes urutan baru) belum dapat dijalankan karena guard menuntut clone `wpitv_rebuild_testing`. Jalankan `npm run build` sebelum rilis.
+- **Prioritas berikut**: lihat [ROADMAP](ROADMAP.md) — P0 konfigurasi reviewer + UAT Media Sosial di MySQL, P1 regresi Equipment, P2 QA publik/konten resmi, P3 rilis (termasuk menjadikan `rebuild/wpitv-clean` sebagai `main`).
+
+## Catatan verifikasi handover (25 November 2026, historis)
+
 Tanggal verifikasi **25 November 2026**. Sumber utama: working tree `rebuild/wpitv-clean`, route/runtime, lockfile/vendor dan metadata MySQL lokal read-only. Tidak ada pengujian full suite, perubahan schema/data, commit, push atau deployment dalam pekerjaan handover ini.
 
-## Identitas baseline dan perubahan lokal
+### Identitas baseline dan perubahan lokal (25 November)
 
 - HEAD: `f9510da8123e2d3eb5036f293b39cc13a22bea11`, **24 November 2026 15:14:35 +0700**, `Add equipment inventory and loan reporting to admin`.
 - Sebelumnya: `e3b0289` integrasi fondasi (21 November), `38acca0` restore Monthly, `2499619` rebuild Live; baseline main terdahulu `9a35b67`.
@@ -46,9 +62,9 @@ Label dapat bersamaan. **Belum ada klaim ready for use menyeluruh untuk working 
 | Laporan bulanan Media Sosial | Input metrik/analisis, hitungan publikasi, workflow reviewer berbeda, snapshot, preview/print/XLSX template resmi | implemented; tabel `tvclub_social_reports` sudah ada pada DB lokal (`26 November`), namun `SOCIAL_MEDIA_REVIEWER_IDS` masih **pending configuration**. Ekspor XLSX teruji 21/21 cek template. **Belum ready for use** untuk approval sampai reviewer dikonfigurasi. |
 | Banner | Dihapus dari aplikasi, tabel/media dipertahankan | Retired; jangan memasukkan CRUD Banner ke backlog implementasi. |
 
-## Implementasi tersedia tetapi belum diterapkan pada DB
+### Implementasi yang belum diterapkan pada DB per 25 November (sudah diselesaikan di DB lokal pada 26 November)
 
-Metadata membuktikan **41 tabel InnoDB**, dengan sebelas Equipment dan enam Social; `tvclub_social_reports` **tidak ada**. Bukan semua tabel Social hilang.
+Metadata 25 November membuktikan **41 tabel InnoDB**, dengan sebelas Equipment dan enam Social; `tvclub_social_reports` **tidak ada**. Bukan semua tabel Social hilang.
 
 | Artefak/kondisi kode | Kondisi MySQL aktual | Dampak |
 | --- | --- | --- |
@@ -56,7 +72,7 @@ Metadata membuktikan **41 tabel InnoDB**, dengan sebelas Equipment dan enam Soci
 | SocialReport::PLATFORMS mencakup youtube | CHECK akun hanya tiga platform | Simpan akun YouTube ditolak DB meski lolos validasi UI. |
 | Catalog mengizinkan URL kosong | url/url_hash NOT NULL | Posting tanpa tautan ditolak DB. |
 
-Ketiganya ditangani kandidat `database/sql/social_media_phase1.sql`; **pending SQL**, tidak dieksekusi. Perlu review backup/clone dan persetujuan penerapan pada target. Skrip DROP CHECK/CREATE TABLE harus memeriksa nama constraint dan keberadaan tabel agar tidak diterapkan dua kali.
+Ketiganya ditangani kandidat `database/sql/social_media_phase1.sql` (kemudian digabung ke `wpitv_social_and_live_schema.sql`). Per 26 November ketiganya sudah tersedia di DB lokal; untuk DB target lain tetap **pending SQL**. Perlu review backup/clone dan persetujuan penerapan pada target. Skrip DROP CHECK/CREATE TABLE harus memeriksa nama constraint dan keberadaan tabel agar tidak diterapkan dua kali.
 
 Migration repository berjumlah sembilan dan semuanya tercatat pada ledger sumber. Ledger berjumlah 25 dengan sejarah Equipment/Social yang berkasnya tidak ada pada branch. Tidak ada bukti migration Live/Monthly pending pada DB lokal yang diperiksa; jangan menafsirkan ledger lama sebagai SQL rebuild yang portable.
 

@@ -42,8 +42,8 @@
             </div>
         </div>
     @else
-        <div>
-            <h4 class="font-heading font-bold text-xs tracking-wider uppercase text-white/35 mb-4">Kontak</h4>
+        <div class="col-span-2 md:col-span-1">
+            <h2 class="font-heading font-bold text-xs tracking-wider uppercase text-white/60 mb-4">Kontak</h2>
             <div class="space-y-2.5 text-sm text-white/60">
                 @if($contact['address'])
                     <p class="leading-relaxed">{!! nl2br(e($contact['address'])) !!}</p>

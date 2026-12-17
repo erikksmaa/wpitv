@@ -11,8 +11,10 @@
     --surface-muted: #F1F5F9;
     --text-primary: #0F172A;
     --text-secondary: #334155;
-    --text-muted: #64748B;
-    --text-faint: #94A3B8;
+    --text-muted: #526075;
+    --text-faint: #5F6F86;
+    --link: #155DAC;
+    --bottom-nav-height: 0px;
     --border: #E2E8F0;
     --border-strong: #CBD5E1;
     --header-bg: rgba(248, 250, 252, .88);
@@ -25,8 +27,10 @@
     --surface-muted: #111D33;
     --text-primary: #F0F6FF;
     --text-secondary: #B8CDEF;
-    --text-muted: #7B96BB;
-    --text-faint: #4A6080;
+    --text-muted: #93ABCC;
+    --text-faint: #7F95B6;
+    --link: #7DB8E8;
+    color-scheme: dark;
     --border: #1E3050;
     --border-strong: #2A4068;
     --header-bg: rgba(7, 17, 31, .90);
@@ -35,6 +39,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 84px;
   }
 
   body {
@@ -47,6 +52,9 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
 
     *,
     *::before,
@@ -166,7 +174,7 @@
 
   .public-agenda-type {
     color: #d66c08;
-    font-size: .66rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -194,11 +202,11 @@
   }
 
   .public-agenda-meta i {
-    color: #2876ba;
+    color: var(--link);
   }
 
   .public-agenda-program {
-    color: #155dac;
+    color: var(--link);
     display: inline-block;
     font-size: .76rem;
     font-weight: 800;
@@ -218,7 +226,7 @@
   }
 
   .public-agenda-empty i {
-    color: #2876ba;
+    color: var(--link);
     font-size: 2.3rem;
   }
 
@@ -256,7 +264,7 @@
 
   .public-agenda-shell-eyebrow {
     color: rgba(169, 216, 255, .8);
-    font-size: .6rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .15em;
     text-align: center;
@@ -326,7 +334,7 @@
     border-radius: 999px;
     color: rgba(255, 255, 255, .85);
     cursor: pointer;
-    font-size: .67rem;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .03em;
     margin-top: .15rem;
@@ -358,7 +366,7 @@
   /* ---- Weekday header row ---- */
   .public-agenda-weekday {
     color: var(--text-muted);
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .08em;
     padding: .5rem .25rem;
@@ -448,7 +456,7 @@
 
   /* Today: orange filled circle on the date number */
   .public-agenda-day.is-today .public-agenda-day__num {
-    background: #E7861F;
+    background: #B45309;
     border-radius: 50%;
     color: #fff;
     font-weight: 800;
@@ -456,9 +464,9 @@
 
   /* ---- "Hari ini" micro-label ---- */
   .public-agenda-today-label {
-    color: #C86B10;
+    color: #A8500A;
     display: block;
-    font-size: .52rem;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .04em;
     margin-top: 2px;
@@ -501,9 +509,9 @@
   }
 
   .public-agenda-chip__time {
-    color: #0C78C4;
+    color: var(--link);
     display: block;
-    font-size: .56rem;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: .01em;
     line-height: 1.3;
@@ -513,7 +521,7 @@
   .public-agenda-chip__title {
     color: #0e3d6e;
     display: block;
-    font-size: .61rem;
+    font-size: .6875rem;
     font-weight: 600;
     line-height: 1.35;
     overflow: hidden;
@@ -525,9 +533,9 @@
   .public-agenda-more {
     background: rgba(21, 93, 172, .1);
     border-radius: 4px;
-    color: #155dac;
+    color: var(--link);
     display: block;
-    font-size: .57rem;
+    font-size: .6875rem;
     font-weight: 700;
     margin-top: 2px;
     padding: .18rem .35rem;
@@ -542,7 +550,7 @@
     bottom: 4px;
     color: #fff;
     display: none;
-    font-size: .58rem;
+    font-size: .6875rem;
     font-weight: 800;
     height: 20px;
     justify-content: center;
@@ -609,7 +617,7 @@
   }
 
   .home-agenda-date span {
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     opacity: .85;
     text-transform: uppercase;
@@ -617,7 +625,7 @@
 
   .home-agenda-card>div:last-child>span {
     color: #d66c08;
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     text-transform: uppercase;
   }
@@ -684,7 +692,7 @@
   }
 
   .dark .public-agenda-day.is-today .public-agenda-day__num {
-    background: #E7861F;
+    background: #B45309;
     color: #fff;
   }
 
@@ -810,7 +818,7 @@
     }
 
     .public-agenda-weekday {
-      font-size: .52rem;
+      font-size: .6875rem;
       padding: .45rem .15rem;
     }
 
@@ -961,9 +969,9 @@
   }
 
   .public-org-node>small {
-    color: #2876ba;
+    color: var(--link);
     display: block;
-    font-size: .65rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1011,7 +1019,7 @@
     color: #155dac;
     display: inline-flex;
     flex: 0 0 34px;
-    font-size: .65rem;
+    font-size: .6875rem;
     height: 34px;
     justify-content: center;
     overflow: hidden;
@@ -1071,6 +1079,7 @@
 
     .public-org-tree__children {
       border-left: 2px solid #9bb4d3;
+      width: auto;
       margin: .75rem 0 .2rem .85rem;
       padding: 0 0 0 1rem;
     }
@@ -1127,12 +1136,6 @@
       @apply py-14;
     }
 
-    #siteHeader {
-      backdrop-filter: none;
-      -webkit-backdrop-filter: none;
-      background: var(--bg);
-    }
-
     .pub-btn--ghost-white,
     .play-btn-lg,
     .vc-play {
@@ -1182,7 +1185,7 @@
   /* ---- SECTION HEADING ---- */
   .sec-label {
     @apply inline-flex items-center gap-1.5 text-xs font-semibold tracking-widest uppercase mb-2;
-    color: var(--brand-orange);
+    color: #A8500A;
   }
 
   .sec-label::before {
@@ -1222,13 +1225,24 @@
 
   .sec-link {
     @apply text-sm font-medium inline-flex items-center gap-1 whitespace-nowrap pb-px;
-    color: #155DAC;
+    color: var(--link);
     border-bottom: 1px solid #155DAC;
     transition: gap .2s;
   }
 
   .sec-link:hover {
     gap: 8px;
+  }
+
+  /* Memperluas area sentuh tanpa mengubah garis bawah. */
+  .sec-link {
+    position: relative;
+  }
+
+  .sec-link::after {
+    content: '';
+    position: absolute;
+    inset: -11px 0;
   }
 
   .pub-section--navy .sec-link {
@@ -1259,7 +1273,7 @@
 
   .pub-btn--secondary {
     @apply bg-transparent;
-    color: #155DAC;
+    color: var(--link);
     border: 1.5px solid var(--border-strong);
   }
 
@@ -1312,7 +1326,7 @@
 
   .nav-logo-name {
     @apply font-heading font-extrabold text-base;
-    color: #155DAC;
+    color: var(--link);
     letter-spacing: -.01em;
   }
 
@@ -1321,13 +1335,13 @@
   }
 
   .nav-link {
-    @apply text-sm font-medium px-3 py-1.5 rounded-lg transition-colors duration-150;
+    @apply text-sm font-medium px-2.5 xl:px-3 py-1.5 rounded-lg whitespace-nowrap transition-colors duration-150;
     color: var(--text-secondary);
   }
 
   .nav-link:hover,
   .nav-link.active {
-    color: #155DAC;
+    color: var(--link);
     background: rgba(21, 93, 172, .07);
   }
 
@@ -1396,7 +1410,7 @@
 
   .tvclub-nav-menu a:hover,
   .tvclub-nav-menu a.active {
-    color: #155DAC;
+    color: var(--link);
     background: rgba(21, 93, 172, 0.075);
   }
 
@@ -1416,8 +1430,8 @@
     height: 32px;
     border-radius: 10px;
     background: rgba(21, 93, 172, 0.09);
-    color: #155DAC;
-    font-size: 0.62rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
   }
 
@@ -1435,24 +1449,25 @@
   .tvclub-nav-menu small {
     margin-top: 0.1rem;
     color: var(--text-muted);
-    font-size: 0.67rem;
+    font-size: .6875rem;
     line-height: 1.45;
   }
 
   .nav-icon-btn {
-    @apply flex items-center justify-center w-9 h-9 rounded-lg border-0 bg-transparent cursor-pointer;
+    @apply flex items-center justify-center w-11 h-11 rounded-lg border-0 bg-transparent cursor-pointer;
     color: var(--text-muted);
     transition: color .15s, background-color .15s;
   }
 
   .nav-icon-btn:hover {
-    color: #155DAC;
+    color: var(--link);
     background: rgba(21, 93, 172, .07);
   }
 
   /* Theme toggle */
   .toggle-track {
     position: relative;
+    flex: none;
     width: 40px;
     height: 21px;
     border-radius: 999px;
@@ -1484,7 +1499,7 @@
 
   /* Burger */
   .nav-burger {
-    @apply hidden flex-col gap-[5px] bg-transparent border-0 p-1.5 cursor-pointer;
+    @apply hidden flex-col gap-[5px] bg-transparent border-0 w-11 h-11 items-center justify-center cursor-pointer;
   }
 
   .nav-burger span {
@@ -1514,11 +1529,67 @@
     grid-column: 1 / -1;
     overflow: hidden;
     max-height: 0;
-    transition: max-height .35s cubic-bezier(.22, 1, .36, 1);
+    visibility: hidden;
+    transition: max-height .3s cubic-bezier(.22, 1, .36, 1), visibility 0s .3s;
   }
 
   .nav-mobile.open {
-    max-height: 680px;
+    max-height: calc(100dvh - 64px);
+    overflow-y: auto;
+    visibility: visible;
+    transition-delay: 0s;
+  }
+
+  .nav-mobile__list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    margin-top: 8px;
+    padding: 10px 0;
+    border-top: 1px solid var(--border);
+  }
+
+  .nav-mobile__link {
+    display: flex;
+    align-items: center;
+    min-height: 46px;
+    padding: .6rem .5rem;
+    border-radius: 10px;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    font-weight: 500;
+  }
+
+  .nav-mobile__link:hover,
+  .nav-mobile__link.active {
+    color: var(--link);
+    background: rgba(21, 93, 172, .08);
+  }
+
+  .nav-mobile__link.active {
+    font-weight: 700;
+  }
+
+  .nav-scrim {
+    display: none;
+  }
+
+  .skip-link {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 300;
+    padding: .7rem 1rem;
+    border-radius: 10px;
+    background: #155DAC;
+    color: #fff;
+    font-size: .875rem;
+    font-weight: 600;
+    transform: translateY(-200%);
+  }
+
+  .skip-link:focus {
+    transform: none;
   }
 
   .tvclub-mobile-trigger {
@@ -1538,7 +1609,7 @@
   }
 
   .tvclub-mobile-trigger.active {
-    color: #155DAC;
+    color: var(--link);
     background: rgba(21, 93, 172, 0.07);
     font-weight: 700;
   }
@@ -1582,12 +1653,24 @@
 
   .tvclub-mobile-menu a.active {
     border-color: #155DAC;
-    color: #155DAC;
+    color: var(--link);
     font-weight: 700;
   }
 
-  @media (max-width: 768px) {
+  .nav-logo-slogan {
+    white-space: nowrap;
+  }
+
+  @media (min-width: 1200px) and (max-width: 1360px) {
+    .nav-logo-slogan {
+      display: none;
+    }
+  }
+
+  /* Delapan tautan utama baru muat mulai 1200px; di bawahnya dipakai panel menu. */
+  @media (max-width: 1199px) {
     .pub-nav {
+      grid-template-columns: 1fr auto;
       padding: 12px 20px;
     }
 
@@ -1602,9 +1685,11 @@
     .nav-mobile {
       display: block;
     }
+  }
 
-    .nav-icon-btn.hide-mobile {
-      display: none;
+  @media (max-width: 768px) {
+    .pub-nav {
+      padding: 10px 16px;
     }
 
     .nav-logo-slogan {
@@ -1646,7 +1731,7 @@
     gap: 6px;
     background: #D9251D;
     color: #fff;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -1686,7 +1771,7 @@
   .ticker-sep {
     color: #1B8CD1;
     opacity: .4;
-    font-size: 10px;
+    font-size: 11px;
   }
 
   /* ---- HERO ---- */
@@ -2084,7 +2169,7 @@
     border: 1px solid rgba(255, 255, 255, .16);
     border-radius: 999px;
     color: #BDEBFF;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     left: 16px;
     letter-spacing: .11em;
@@ -2169,7 +2254,7 @@
   .home-video-option-label {
     color: #8DDBFF;
     display: block;
-    font-size: 8px;
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: .09em;
     line-height: 1.25;
@@ -2192,7 +2277,7 @@
   .home-video-option-content small {
     color: rgba(240, 246, 255, .56);
     display: block;
-    font-size: 9px;
+    font-size: 11px;
     line-height: 1.3;
     margin-top: 4px;
     overflow: hidden;
@@ -2200,6 +2285,7 @@
     white-space: nowrap;
   }
 
+  /* Status aktif sudah terlihat dari bingkai kartu; lencana akan menimpa labelnya. */
   .home-video-option-state {
     background: #1B8CD1;
     border-radius: 999px;
@@ -2213,10 +2299,6 @@
     right: 6px;
     text-transform: uppercase;
     top: 6px;
-  }
-
-  .home-video-option.is-active .home-video-option-state {
-    display: block;
   }
 
   .home-featured-meta {
@@ -2253,7 +2335,7 @@
     align-items: center;
     color: #BDEBFF;
     display: inline-flex;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     gap: 6px;
     letter-spacing: .02em;
@@ -2671,7 +2753,7 @@
 
   .about-wpitv-kicker {
     align-items: center;
-    color: #155DAC;
+    color: var(--link);
     display: inline-flex;
     font-size: 11px;
     font-weight: 700;
@@ -2719,7 +2801,7 @@
   }
 
   .about-wpitv-section-heading--split a {
-    color: #155DAC;
+    color: var(--link);
     display: inline-flex;
     font-size: 13px;
     font-weight: 700;
@@ -2843,7 +2925,7 @@
 
   .about-wpitv-media-label {
     color: #68CCFA;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .13em;
     margin-bottom: 7px;
@@ -2923,7 +3005,7 @@
     background: #D9251D;
     border-radius: 5px;
     color: #fff;
-    font-size: 9px;
+    font-size: 11px;
     font-weight: 800;
     padding: 4px 5px;
   }
@@ -2983,7 +3065,7 @@
     color: #fff;
     display: flex;
     flex: 0 0 auto;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     height: 38px;
     justify-content: center;
@@ -3093,7 +3175,7 @@
   .about-wpitv-vision-card span {
     color: #BDEBFF;
     display: block;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .13em;
     margin-bottom: 12px;
@@ -3138,7 +3220,7 @@
   }
 
   .about-wpitv-index {
-    color: #1B8CD1;
+    color: var(--link);
     display: block;
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 11px;
@@ -3213,8 +3295,8 @@
   }
 
   .about-wpitv-pillar>small {
-    color: var(--about-accent);
-    font-size: 10px;
+    color: var(--link);
+    font-size: 11px;
     font-weight: 700;
     letter-spacing: .12em;
     margin-top: 34px;
@@ -3240,8 +3322,8 @@
 
   .about-wpitv-pillar strong {
     align-self: end;
-    color: var(--about-accent);
-    font-size: 12px;
+    color: var(--link);
+    font-size: 13px;
     margin-top: 30px;
   }
 
@@ -3329,9 +3411,9 @@
     background: var(--surface);
     border: 1px solid #1B8CD1;
     border-radius: 50%;
-    color: #155DAC;
+    color: var(--link);
     display: flex;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
     height: 48px;
     justify-content: center;
@@ -3418,7 +3500,7 @@
 
   .about-wpitv-crew-card p {
     color: var(--text-muted);
-    font-size: 10px;
+    font-size: 11px;
     margin-top: 4px;
     overflow: hidden;
     text-overflow: ellipsis;
@@ -3426,7 +3508,7 @@
   }
 
   .about-wpitv-card-arrow {
-    color: #1B8CD1;
+    color: var(--link);
     font-size: 13px;
   }
 
@@ -3493,8 +3575,8 @@
   }
 
   .about-wpitv-ecosystem-map>a>span {
-    color: #1B8CD1;
-    font-size: 10px;
+    color: var(--link);
+    font-size: 11px;
     font-weight: 800;
     letter-spacing: .1em;
   }
@@ -3626,7 +3708,7 @@
 
   .about-wpitv-closing-links a:hover {
     border-color: #1B8CD1;
-    color: #155DAC;
+    color: var(--link);
   }
 
   .about-wpitv-page a:focus-visible {
@@ -3935,8 +4017,14 @@
     pointer-events: none;
   }
 
+  .pub-footer li a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+  }
+
   .footer-soc {
-    @apply flex items-center justify-center w-9 h-9 rounded-lg;
+    @apply flex items-center justify-center w-11 h-11 rounded-lg;
     background: rgba(255, 255, 255, .06);
     border: 1px solid rgba(255, 255, 255, .09);
     color: rgba(240, 246, 255, .55);
@@ -3974,7 +4062,7 @@
 
   .pub-social-pill:hover {
     border-color: #155DAC;
-    color: #155DAC;
+    color: var(--link);
     background: rgba(21, 93, 172, .06);
   }
 
@@ -4248,7 +4336,7 @@
   }
 
   .news-article-content a {
-    color: #155DAC;
+    color: var(--link);
     text-decoration: underline;
     text-underline-offset: 3px;
   }
@@ -4345,7 +4433,7 @@
   }
 
   .program-crew-group-tab:hover {
-    color: #155DAC;
+    color: var(--link);
     border-color: rgba(21, 93, 172, 0.4);
   }
 
@@ -4367,7 +4455,7 @@
     border-radius: 999px;
     padding: 0.15rem 0.45rem;
     background: rgba(255, 255, 255, 0.18);
-    font-size: 0.625rem;
+    font-size: .6875rem;
     letter-spacing: 0.05em;
     text-transform: uppercase;
   }
@@ -4395,7 +4483,7 @@
   }
 
   .program-crew-context span:first-child {
-    color: #155DAC;
+    color: var(--link);
     font-weight: 700;
     letter-spacing: 0.06em;
     text-transform: uppercase;
@@ -4497,7 +4585,7 @@
     border: 1px solid rgba(21, 93, 172, 0.16);
     border-radius: 999px;
     background: rgba(21, 93, 172, 0.075);
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 700;
     line-height: 1.35;
@@ -4514,7 +4602,7 @@
   .program-crew-profile {
     margin-top: auto;
     padding-top: 0.9rem;
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 700;
   }
@@ -4555,11 +4643,12 @@
     }
 
     .program-crew-grid {
-      grid-template-columns: minmax(0, 1fr);
+      gap: .75rem;
     }
 
     .program-crew-member>a {
       min-height: 0;
+      padding: 1.1rem .7rem 1rem;
     }
   }
 
@@ -4580,7 +4669,7 @@
   }
 
   .tvclub-stat-item strong {
-    color: #155DAC;
+    color: var(--link);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 1.65rem;
     font-weight: 800;
@@ -4636,7 +4725,7 @@
 
   .tvclub-active-card__top>span:first-child,
   .tvclub-production-card__top>span:first-child {
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -4679,7 +4768,7 @@
   .tvclub-active-card__footer a,
   .tvclub-generation-item__link,
   .tvclub-production-card__footer a {
-    color: #0C78C4;
+    color: var(--link);
     font-weight: 700;
     text-decoration: none;
   }
@@ -4739,8 +4828,8 @@
   }
 
   .tvclub-portal-card__eyebrow {
-    color: #0C78C4;
-    font-size: 0.65rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -4760,7 +4849,7 @@
   .tvclub-portal-card__link {
     margin-top: auto;
     padding-top: 1.2rem;
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -4815,7 +4904,7 @@
   }
 
   .tvclub-generation-item__year {
-    color: #155DAC;
+    color: var(--link);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 1.8rem;
     font-weight: 800;
@@ -4873,7 +4962,7 @@
     display: block;
     margin: 0 0 0.35rem 0.15rem;
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: .6875rem;
     font-weight: 700;
   }
 
@@ -4901,7 +4990,7 @@
     border: 1px solid rgba(21, 93, 172, 0.25);
     border-radius: 10px;
     background: rgba(21, 93, 172, 0.08);
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.75rem;
     font-weight: 700;
   }
@@ -4936,7 +5025,7 @@
 
   .tvclub-production-card__program {
     margin-bottom: 0.8rem;
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 700;
     text-decoration: none;
@@ -5268,7 +5357,7 @@
   .tvclub-hero-person__copy small {
     overflow: hidden;
     color: rgba(255, 255, 255, 0.6);
-    font-size: 0.64rem;
+    font-size: .6875rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -5289,7 +5378,7 @@
   .tvclub-hero-media__empty>span {
     margin-bottom: 1rem;
     color: #F56B64;
-    font-size: 0.68rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.12em;
   }
@@ -5308,7 +5397,7 @@
     align-items: center;
     gap: 0.45rem;
     color: rgba(255, 255, 255, 0.67);
-    font-size: 0.62rem;
+    font-size: .6875rem;
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -5460,8 +5549,8 @@
     justify-content: space-between;
     gap: 1rem;
     margin-bottom: 0.9rem;
-    color: #155DAC;
-    font-size: 0.68rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.1em;
   }
@@ -5508,7 +5597,7 @@
   }
 
   .tvclub-active-generation-card__content>a {
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.75rem;
     font-weight: 800;
     text-decoration: none;
@@ -5542,7 +5631,7 @@
     flex: 0 0 auto;
     border-color: rgba(21, 93, 172, 0.25);
     background: rgba(21, 93, 172, 0.07);
-    color: #155DAC;
+    color: var(--link);
   }
 
   .tvclub-crew-preview {
@@ -5624,21 +5713,21 @@
   .tvclub-crew-preview-card__body>span {
     overflow: hidden;
     color: var(--text-muted);
-    font-size: 0.66rem;
+    font-size: .6875rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
 
   .tvclub-crew-preview-card__body>span {
-    color: #0C78C4;
+    color: var(--link);
     font-weight: 700;
   }
 
   .tvclub-crew-preview-card__link {
     margin-top: auto;
     padding: 0.45rem 0.9rem 0.9rem;
-    color: #155DAC;
-    font-size: 0.68rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
   }
 
@@ -5672,7 +5761,7 @@
     position: absolute;
     top: 1.25rem;
     right: 1.25rem;
-    color: rgba(21, 93, 172, 0.28);
+    color: var(--text-faint);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 0.78rem;
     font-weight: 800;
@@ -5754,8 +5843,8 @@
   }
 
   .tvclub-explore-card__eyebrow {
-    color: #0C78C4;
-    font-size: 0.65rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -5778,7 +5867,7 @@
   .tvclub-explore-card__link {
     margin-top: auto;
     padding-top: 1.25rem;
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.74rem;
     font-weight: 800;
   }
@@ -5821,7 +5910,7 @@
 
   .tvclub-culture-strip__points strong {
     margin-bottom: 0.35rem;
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.7rem;
     font-weight: 800;
     letter-spacing: 0.08em;
@@ -6126,7 +6215,7 @@
     gap: 0.55rem;
     margin-bottom: 0.9rem;
     color: #A8D9F7;
-    font-size: 0.68rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.14em;
     text-transform: uppercase;
@@ -6222,7 +6311,7 @@
 
   .tvclub-generation-hero__timeline small {
     margin-top: 0.2rem;
-    font-size: 0.58rem;
+    font-size: .6875rem;
   }
 
   .tvclub-generation-active {
@@ -6295,8 +6384,8 @@
   }
 
   .tvclub-generation-feature__top>span:first-child {
-    color: #155DAC;
-    font-size: 0.65rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.11em;
     text-transform: uppercase;
@@ -6338,7 +6427,7 @@
   }
 
   .tvclub-generation-feature__body>a {
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.75rem;
     font-weight: 800;
     text-decoration: none;
@@ -6385,7 +6474,7 @@
   }
 
   .tvclub-generation-year {
-    color: #155DAC;
+    color: var(--link);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 2rem;
     font-weight: 800;
@@ -6421,8 +6510,8 @@
   }
 
   .tvclub-generation-timeline-item__heading>div>span {
-    color: #0C78C4;
-    font-size: 0.6rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -6453,7 +6542,7 @@
     display: flex;
     gap: 1rem;
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: .6875rem;
   }
 
   .tvclub-generation-timeline-item__footer strong {
@@ -6461,7 +6550,7 @@
   }
 
   .tvclub-generation-timeline-item__footer a {
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 800;
     text-decoration: none;
@@ -6552,8 +6641,8 @@
   }
 
   .tvclub-generation-snapshot__inner>div>span {
-    color: #0C78C4;
-    font-size: 0.62rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -6583,14 +6672,14 @@
 
   .tvclub-generation-snapshot dt {
     color: var(--text-muted);
-    font-size: 0.66rem;
+    font-size: .6875rem;
     font-weight: 600;
   }
 
   .tvclub-generation-snapshot dd {
     order: -1;
     margin: 0;
-    color: #155DAC;
+    color: var(--link);
     font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 1.45rem;
     font-weight: 800;
@@ -6668,7 +6757,7 @@
     gap: 0.35rem;
     width: fit-content;
     color: var(--text-muted);
-    font-size: 0.58rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.08em;
     text-transform: uppercase;
@@ -6682,7 +6771,11 @@
   }
 
   .tvclub-generation-member-card__status.is-active {
-    color: #168554;
+    color: #11734A;
+  }
+
+  .dark .tvclub-generation-member-card__status.is-active {
+    color: #5FD6A0;
   }
 
   .tvclub-generation-member-card__body strong {
@@ -6696,13 +6789,13 @@
 
   .tvclub-generation-member-card__body small {
     color: var(--text-muted);
-    font-size: 0.68rem;
+    font-size: .6875rem;
   }
 
   .tvclub-generation-member-card__link {
     margin-top: auto;
     padding: 0.35rem 1rem 1rem;
-    color: #0C78C4;
+    color: var(--link);
     font-size: 0.7rem;
     font-weight: 800;
   }
@@ -6738,8 +6831,8 @@
   }
 
   .tvclub-generation-group-card__top>span:first-child {
-    color: #155DAC;
-    font-size: 0.64rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.1em;
     text-transform: uppercase;
@@ -6773,7 +6866,7 @@
     border: 1px solid rgba(21, 93, 172, 0.16);
     border-radius: 13px;
     background: rgba(21, 93, 172, 0.06);
-    color: #155DAC;
+    color: var(--link);
     text-decoration: none;
   }
 
@@ -6786,7 +6879,7 @@
 
   .tvclub-generation-group-card__program span {
     grid-column: 1;
-    font-size: 0.56rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: 0.09em;
     text-transform: uppercase;
@@ -6812,7 +6905,7 @@
     padding-top: 1rem;
     border-top: 1px solid var(--border);
     color: var(--text-muted);
-    font-size: 0.66rem;
+    font-size: .6875rem;
   }
 
   .tvclub-generation-group-card__footer strong {
@@ -6862,7 +6955,7 @@
   .tvclub-generation-nav small,
   .tvclub-generation-nav em {
     color: var(--text-muted);
-    font-size: 0.6rem;
+    font-size: .6875rem;
     font-style: normal;
   }
 
@@ -6875,7 +6968,7 @@
   }
 
   .tvclub-generation-nav__all {
-    color: #155DAC;
+    color: var(--link);
     font-size: 0.72rem;
     font-weight: 800;
     text-decoration: none;
@@ -7255,8 +7348,12 @@
     padding: 2px 8px;
     border-radius: 999px;
     background: rgba(34, 197, 94, 0.12);
-    color: #16a34a;
+    color: #146C36;
     border: 1px solid rgba(34, 197, 94, 0.25);
+  }
+
+  .dark .tvclub-badge-active {
+    color: #4ADE80;
   }
 
   .tvclub-badge-inactive {
@@ -7485,7 +7582,7 @@
     display: flex;
     align-items: center;
     gap: .45rem;
-    font-size: .66rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -7554,7 +7651,7 @@
 
   .coverage-event-chip span {
     color: #38bdf8;
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .14em;
   }
@@ -7573,7 +7670,7 @@
     display: flex;
     justify-content: space-between;
     color: rgba(255, 255, 255, .4);
-    font-size: .54rem;
+    font-size: .6875rem;
     letter-spacing: .1em;
   }
 
@@ -7595,7 +7692,7 @@
 
   .coverage-date-card span {
     color: #bae6fd;
-    font-size: .58rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .14em;
   }
@@ -7606,7 +7703,7 @@
 
   .coverage-date-card small {
     color: rgba(255, 255, 255, .62);
-    font-size: .64rem;
+    font-size: .6875rem;
   }
 
   .coverage-section-heading {
@@ -7637,7 +7734,7 @@
   }
 
   .coverage-section-eyebrow {
-    color: #0c78c4;
+    color: var(--link);
   }
 
   .coverage-type-grid {
@@ -7658,7 +7755,7 @@
   }
 
   .coverage-type-item>span {
-    color: #0c78c4;
+    color: var(--link);
     font: 800 .7rem/1 'Plus Jakarta Sans', sans-serif;
     letter-spacing: .08em;
   }
@@ -7687,10 +7784,10 @@
     margin: 1rem 0 0;
     color: var(--text-muted);
     font-size: .73rem;
-    text-align: center;
   }
 
   .coverage-review-disclaimer::before {
+    flex: none;
     width: 6px;
     height: 6px;
     margin-right: .5rem;
@@ -7755,7 +7852,7 @@
     border-radius: 50%;
     color: #7dd3fc;
     background: #0b1730;
-    font-size: .68rem;
+    font-size: .6875rem;
     font-weight: 800;
   }
 
@@ -7835,8 +7932,8 @@
   }
 
   .coverage-preparation-list span {
-    color: #0c78c4;
-    font-size: .62rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
   }
 
@@ -7863,7 +7960,7 @@
     width: 58px;
     height: 58px;
     border-radius: 16px;
-    color: #0c78c4;
+    color: var(--link);
     background: rgba(12, 120, 196, .1);
   }
 
@@ -7871,6 +7968,7 @@
     font-size: clamp(1.35rem, 2.2vw, 1.9rem);
   }
 
+  .coverage-faq-grid>div>h2+p,
   .coverage-status-callout p {
     margin-top: .45rem;
   }
@@ -7906,7 +8004,7 @@
   }
 
   .coverage-faq-list summary span {
-    color: #0c78c4;
+    color: var(--link);
     font-size: 1.2rem;
     transition: transform .2s;
   }
@@ -7999,7 +8097,7 @@
     border-bottom: 1px solid var(--border);
     color: var(--text-muted);
     background: var(--surface);
-    font-size: .68rem;
+    font-size: .6875rem;
     text-align: right;
   }
 
@@ -8033,16 +8131,16 @@
     height: 38px;
     border: 1px solid rgba(12, 120, 196, .17);
     border-radius: 11px;
-    color: #0c78c4;
+    color: var(--link);
     background: rgba(12, 120, 196, .08);
-    font-size: .65rem;
+    font-size: .6875rem;
     font-weight: 800;
   }
 
   .coverage-form-section>header p {
     margin: 0 0 .1rem;
-    color: #0c78c4;
-    font-size: .6rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -8081,7 +8179,7 @@
 
   .coverage-field label em {
     color: var(--text-faint);
-    font-size: .64rem;
+    font-size: .6875rem;
     font-style: normal;
     font-weight: 500;
   }
@@ -8128,14 +8226,14 @@
     display: block;
     margin-top: .38rem;
     color: var(--text-faint);
-    font-size: .63rem;
+    font-size: .6875rem;
     line-height: 1.5;
   }
 
   .coverage-field-error {
     margin: .35rem 0 0;
     color: #dc2626;
-    font-size: .65rem;
+    font-size: .6875rem;
     font-weight: 600;
   }
 
@@ -8167,7 +8265,7 @@
   .coverage-review-note p {
     margin: .25rem 0 0;
     color: var(--text-muted);
-    font-size: .68rem;
+    font-size: .6875rem;
   }
 
   .coverage-submit-row {
@@ -8186,7 +8284,7 @@
   }
 
   .coverage-cancel-link:hover {
-    color: #0c78c4;
+    color: var(--link);
   }
 
   .coverage-submit-row button[disabled] {
@@ -8254,8 +8352,12 @@
   }
 
   .coverage-guide-card li span {
-    color: #16a34a;
+    color: #15803d;
     font-weight: 800;
+  }
+
+  .dark .coverage-guide-card li span {
+    color: #4ade80;
   }
 
   .coverage-guide-status {
@@ -8270,7 +8372,7 @@
   .coverage-guide-status p {
     margin: .4rem 0 .8rem;
     color: rgba(255, 255, 255, .58);
-    font-size: .68rem;
+    font-size: .6875rem;
     line-height: 1.55;
   }
 
@@ -8343,7 +8445,7 @@
   .coverage-success-code span {
     display: block;
     color: var(--text-muted);
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .14em;
     text-transform: uppercase;
@@ -8353,7 +8455,7 @@
     display: block;
     margin: .55rem 0 .4rem;
     overflow-wrap: anywhere;
-    color: #155dac;
+    color: var(--link);
     font: 800 clamp(1.45rem, 3vw, 2.15rem)/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
     letter-spacing: .06em;
   }
@@ -8365,7 +8467,7 @@
   .coverage-success-code p {
     margin: 0;
     color: var(--text-muted);
-    font-size: .68rem;
+    font-size: .6875rem;
   }
 
   .coverage-success-notice {
@@ -8392,8 +8494,8 @@
 
   .coverage-summary-heading p {
     margin: 0;
-    color: #0c78c4;
-    font-size: .6rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .12em;
     text-transform: uppercase;
@@ -8422,7 +8524,7 @@
 
   .coverage-success-summary dt {
     color: var(--text-faint);
-    font-size: .62rem;
+    font-size: .6875rem;
   }
 
   .coverage-success-summary dd {
@@ -8444,7 +8546,7 @@
     max-width: 540px;
     margin: .7rem 0 0;
     color: var(--text-muted);
-    font-size: .67rem;
+    font-size: .6875rem;
     line-height: 1.55;
   }
 
@@ -8457,12 +8559,12 @@
     display: inline-block;
     margin-top: 1rem;
     color: var(--text-muted);
-    font-size: .68rem;
+    font-size: .6875rem;
     text-decoration: none;
   }
 
   .coverage-success-back:hover {
-    color: #0c78c4;
+    color: var(--link);
   }
 
   .coverage-success-next {
@@ -8473,7 +8575,7 @@
 
   .coverage-success-next>span {
     color: #7dd3fc;
-    font-size: .59rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .14em;
   }
@@ -8506,7 +8608,7 @@
     border: 1px solid rgba(125, 211, 252, .3);
     border-radius: 50%;
     color: #7dd3fc;
-    font-size: .58rem;
+    font-size: .6875rem;
     font-style: normal;
     font-weight: 800;
   }
@@ -8519,7 +8621,7 @@
   .coverage-success-next p {
     margin: .2rem 0 0;
     color: rgba(255, 255, 255, .55);
-    font-size: .65rem;
+    font-size: .6875rem;
     line-height: 1.55;
   }
 
@@ -8631,6 +8733,7 @@
     }
 
     .coverage-status-callout .pub-btn {
+      justify-content: center;
       grid-column: 1 / -1;
       justify-self: start;
     }
@@ -8693,9 +8796,10 @@
       top: 58px;
     }
 
+    /* Siku bawah akan menimpa teks pada bingkai yang pendek. */
     .coverage-camera-focus span:nth-child(3),
     .coverage-camera-focus span:nth-child(4) {
-      bottom: 58px;
+      display: none;
     }
 
     .coverage-event-chip strong {
@@ -9083,7 +9187,7 @@
   .tvclub-member-section-heading>div>span {
     display: block;
     margin-bottom: .35rem;
-    color: #0c78c4;
+    color: var(--link);
     font-size: .69rem;
     font-weight: 800;
     letter-spacing: .13em;
@@ -9178,7 +9282,7 @@
     padding: .7rem 1rem;
     border: 1px solid rgba(12, 120, 196, .3);
     border-radius: 12px;
-    color: #155dac;
+    color: var(--link);
     background: rgba(21, 93, 172, .07);
     font-size: .78rem;
     font-weight: 800;
@@ -9261,7 +9365,7 @@
     color: #e2e8f0;
     background: rgba(11, 23, 48, .78);
     backdrop-filter: blur(8px);
-    font: 700 .64rem/1.2 Inter, system-ui, sans-serif;
+    font: 700 .6875rem/1.2 Inter, system-ui, sans-serif;
     letter-spacing: .04em;
     text-transform: uppercase;
   }
@@ -9303,7 +9407,7 @@
     margin-top: .85rem;
     padding: .38rem .58rem;
     border-radius: 8px;
-    color: #155dac;
+    color: var(--link);
     background: rgba(21, 93, 172, .08);
     font-weight: 700;
   }
@@ -9315,7 +9419,7 @@
     justify-content: space-between;
     margin-top: auto;
     padding-top: 1rem;
-    color: #0c78c4;
+    color: var(--link);
     font-size: .74rem;
     font-weight: 800;
   }
@@ -9355,7 +9459,7 @@
 
   .tvclub-crew-pagination button:hover:not(:disabled) {
     border-color: #0c78c4;
-    color: #0c78c4;
+    color: var(--link);
   }
 
   .tvclub-crew-pagination button:disabled {
@@ -9374,7 +9478,7 @@
   }
 
   .tvclub-crew-empty>span {
-    color: #0c78c4;
+    color: var(--link);
     font-size: 2.2rem;
   }
 
@@ -9500,7 +9604,7 @@
 
   .tvclub-member-snapshot span {
     color: rgba(255, 255, 255, .48);
-    font-size: .62rem;
+    font-size: .6875rem;
   }
 
   .tvclub-member-assignments {
@@ -9516,13 +9620,13 @@
   .tvclub-member-section-heading>strong {
     padding: .45rem .7rem;
     border-radius: 999px;
-    color: #155dac;
+    color: var(--link);
     background: rgba(21, 93, 172, .08);
     font-size: .7rem;
   }
 
   .tvclub-member-section-heading>a {
-    color: #0c78c4;
+    color: var(--link);
     font-size: .76rem;
     font-weight: 800;
     text-decoration: none;
@@ -9554,8 +9658,8 @@
   }
 
   .tvclub-assignment-card__top>span {
-    color: #0c78c4;
-    font-size: .67rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .09em;
     text-transform: uppercase;
@@ -9566,7 +9670,7 @@
     border-radius: 999px;
     color: #64748b;
     background: rgba(100, 116, 139, .1);
-    font-size: .6rem;
+    font-size: .6875rem;
     font-weight: 800;
     text-transform: uppercase;
   }
@@ -9599,7 +9703,7 @@
   .tvclub-assignment-card dt {
     margin-bottom: .25rem;
     color: var(--text-faint);
-    font-size: .61rem;
+    font-size: .6875rem;
     font-weight: 700;
     text-transform: uppercase;
   }
@@ -9624,11 +9728,11 @@
 
   .tvclub-assignment-card__footer span {
     color: var(--text-muted);
-    font-size: .68rem;
+    font-size: .6875rem;
   }
 
   .tvclub-assignment-card__footer a {
-    color: #0c78c4;
+    color: var(--link);
     font-size: .69rem;
     font-weight: 800;
     text-decoration: none;
@@ -9647,7 +9751,7 @@
   }
 
   .tvclub-member-assignments__empty>span {
-    color: #0c78c4;
+    color: var(--link);
     font-size: 1.4rem;
   }
 
@@ -9708,8 +9812,8 @@
   }
 
   .tvclub-member-program-card__body small {
-    color: #0c78c4;
-    font-size: .59rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -9726,7 +9830,7 @@
     margin-top: .35rem;
     overflow: hidden;
     color: var(--text-muted);
-    font-size: .66rem;
+    font-size: .6875rem;
     line-height: 1.5;
     -webkit-box-orient: vertical;
     -webkit-line-clamp: 2;
@@ -9735,8 +9839,8 @@
   .tvclub-member-program-card__body i {
     margin-top: auto;
     padding-top: .65rem;
-    color: #0c78c4;
-    font-size: .65rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-style: normal;
     font-weight: 800;
   }
@@ -9761,8 +9865,8 @@
   }
 
   .tvclub-member-generation__card>div>span {
-    color: #0c78c4;
-    font-size: .65rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -9796,7 +9900,7 @@
 
   .tvclub-member-generation__card dt {
     color: var(--text-muted);
-    font-size: .61rem;
+    font-size: .6875rem;
   }
 
   .tvclub-member-generation__card dd {
@@ -9876,11 +9980,11 @@
     display: block;
     margin-top: .2rem;
     color: var(--text-muted);
-    font-size: .6rem;
+    font-size: .6875rem;
   }
 
   .tvclub-related-crew__card i {
-    color: #0c78c4;
+    color: var(--link);
     font-style: normal;
   }
 
@@ -9890,7 +9994,7 @@
   }
 
   .tvclub-member-profile__back a {
-    color: #0c78c4;
+    color: var(--link);
     font-size: .76rem;
     font-weight: 800;
     text-decoration: none;
@@ -10114,7 +10218,7 @@
     align-items: center;
     gap: .7rem;
     color: rgba(255, 255, 255, .38);
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .08em;
     text-transform: uppercase;
@@ -10215,7 +10319,7 @@
   .tvclub-production-heading>div>span {
     display: block;
     margin-bottom: .35rem;
-    color: #0c78c4;
+    color: var(--link);
     font-size: .69rem;
     font-weight: 800;
     letter-spacing: .13em;
@@ -10239,7 +10343,7 @@
     flex: 0 0 auto;
     padding: .48rem .72rem;
     border-radius: 999px;
-    color: #155dac;
+    color: var(--link);
     background: rgba(21, 93, 172, .08);
     font-size: .72rem;
   }
@@ -10306,8 +10410,8 @@
   .tvclub-production-program__identity small {
     display: block;
     margin-bottom: .24rem;
-    color: #0c78c4;
-    font-size: .59rem;
+    color: var(--link);
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .1em;
     text-transform: uppercase;
@@ -10338,7 +10442,7 @@
     border-radius: 999px;
     color: #64748b;
     background: rgba(100, 116, 139, .1);
-    font-size: .61rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .04em;
     text-transform: uppercase;
@@ -10377,7 +10481,7 @@
     display: inline-flex;
     align-items: center;
     gap: .38rem;
-    color: #0c78c4;
+    color: var(--link);
     font-size: .7rem;
     font-weight: 700;
     text-decoration: none;
@@ -10410,7 +10514,7 @@
 
   .tvclub-production-crew__heading span {
     color: var(--text-muted);
-    font-size: .66rem;
+    font-size: .6875rem;
     font-weight: 700;
   }
 
@@ -10456,9 +10560,9 @@
   }
 
   .tvclub-production-avatar--more {
-    color: #155dac;
+    color: var(--link);
     background: color-mix(in srgb, var(--surface-muted) 84%, #dbeafe 16%);
-    font-size: .65rem;
+    font-size: .6875rem;
   }
 
   .tvclub-production-avatar.is-mobile {
@@ -10482,14 +10586,14 @@
   }
 
   .tvclub-production-actions a {
-    color: #0c78c4;
+    color: var(--link);
     font-size: .7rem;
     font-weight: 800;
     text-decoration: none;
   }
 
   .tvclub-production-actions a:hover {
-    color: #155dac;
+    color: var(--link);
   }
 
   .tvclub-production-empty {
@@ -10503,7 +10607,7 @@
   }
 
   .tvclub-production-empty>span {
-    color: #0c78c4;
+    color: var(--link);
     font-size: 2.2rem;
   }
 
@@ -10766,7 +10870,7 @@
     gap: .45rem;
     margin: 0 0 .45rem;
     color: var(--brand-orange);
-    font-size: .65rem;
+    font-size: .6875rem;
     font-weight: 800;
     letter-spacing: .13em;
     text-transform: uppercase;
@@ -10814,7 +10918,7 @@
     border-radius: 9px;
     color: #fff;
     background: linear-gradient(135deg, #155DAC, #1B8CD1);
-    font-size: .62rem;
+    font-size: .6875rem;
     font-weight: 800;
   }
 
@@ -10843,7 +10947,7 @@
     margin-top: .15rem;
     overflow: hidden;
     color: var(--text-muted);
-    font-size: .66rem;
+    font-size: .6875rem;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
@@ -10912,7 +11016,12 @@
 
   .tvclub-crew-directory__heading>div>span,
   .tvclub-production-heading>div>span {
-    color: var(--brand-orange);
+    color: #A8500A;
+  }
+
+  .dark .tvclub-crew-directory__heading>div>span,
+  .dark .tvclub-production-heading>div>span {
+    color: #F6B35E;
   }
 
   .public-pagination {
@@ -10977,7 +11086,7 @@
   .public-pagination__page.is-current {
     border-color: var(--brand-orange);
     color: #fff;
-    background: var(--brand-orange);
+    background: #B45309;
   }
 
   .public-pagination__step.is-disabled {
@@ -10999,6 +11108,16 @@
 
   .dark .public-pagination {
     box-shadow: 0 8px 24px rgba(0, 0, 0, .16);
+  }
+
+  @media (max-width: 960px) {
+    .public-pagination__pages {
+      display: none;
+    }
+
+    .public-pagination__mobile-status {
+      display: inline;
+    }
   }
 
   @media (max-width: 640px) {
@@ -11030,13 +11149,13 @@
 
     .public-card-grid--portrait article .pub-btn {
       padding: .5rem .35rem !important;
-      font-size: .67rem !important;
+      font-size: .6875rem !important;
     }
 
     .public-card-grid--portrait article [class*='bottom-'] {
       left: .5rem;
       bottom: .5rem;
-      font-size: .58rem;
+      font-size: .6875rem;
     }
 
     .public-card-grid--video .video-thumb {
@@ -11054,7 +11173,7 @@
     }
 
     .public-card-grid--video a>div:not(.video-thumb) {
-      font-size: .61rem !important;
+      font-size: .6875rem !important;
     }
 
     .news-grid {
@@ -11079,7 +11198,7 @@
     }
 
     .news-card [class*='text-[11px]'] {
-      font-size: .58rem !important;
+      font-size: .6875rem !important;
     }
 
     .tvclub-crew-grid {
@@ -11088,10 +11207,13 @@
     }
 
     .tvclub-crew-card>a {
+      display: flex;
       border-radius: 14px;
     }
 
     .tvclub-crew-photo {
+      height: auto;
+      min-height: 0;
       aspect-ratio: 1 / 1.08;
       font-size: 2rem;
     }
@@ -11100,7 +11222,7 @@
       right: .4rem;
       bottom: .4rem;
       padding: .25rem .38rem;
-      font-size: .5rem;
+      font-size: .6875rem;
     }
 
     .tvclub-crew-card__body {
@@ -11113,7 +11235,7 @@
     }
 
     .tvclub-crew-card__body>span:not(.tvclub-crew-card__cta) {
-      font-size: .61rem;
+      font-size: .6875rem;
     }
 
     .tvclub-crew-card__body .tvclub-crew-card__meta {
@@ -11123,7 +11245,7 @@
 
     .tvclub-crew-card__cta {
       padding-top: .6rem;
-      font-size: .62rem;
+      font-size: .6875rem;
     }
 
     .public-pagination {
@@ -11378,7 +11500,7 @@
   }
 
   .visitor-widget__count small {
-    font: 500 .68rem/1 'Inter', system-ui, sans-serif;
+    font: 500 .6875rem/1 'Inter', system-ui, sans-serif;
     color: rgba(255, 255, 255, .72);
     white-space: nowrap;
   }
@@ -11569,7 +11691,7 @@
     }
 
     .visitor-widget__count small {
-      font-size: .64rem;
+      font-size: .6875rem;
     }
 
     .visitor-widget__panel {
@@ -11588,7 +11710,7 @@
     }
 
     .visitor-widget__row dt {
-      font-size: .68rem;
+      font-size: .6875rem;
     }
 
     .visitor-widget__row dd {
@@ -11607,9 +11729,259 @@
     }
   }
 
+  /* Biru merek terlalu gelap sebagai teks di mode gelap. Varian dark:* di Blade tetap menang. */
+  .dark .text-brand-blue,
+  .dark .hover\:text-brand-blue:hover,
+  .dark .group:hover .group-hover\:text-brand-blue {
+    color: var(--link);
+  }
+
+  .public-live-empty>div:last-child {
+    min-width: 0;
+  }
+
+  .public-live-empty .pub-btn {
+    white-space: normal;
+  }
+
+  /* ---- BOTTOM NAVIGATION (PONSEL) ---- */
+  .bottom-nav {
+    display: none;
+  }
+
+  @media (max-width: 768px) {
+    :root {
+      --bottom-nav-height: calc(64px + env(safe-area-inset-bottom, 0px));
+    }
+
+    html {
+      scroll-padding-top: 72px;
+      scroll-padding-bottom: calc(var(--bottom-nav-height) + 12px);
+    }
+
+    body {
+      padding-bottom: var(--bottom-nav-height);
+    }
+
+    .bottom-nav {
+      position: fixed;
+      inset: auto 0 0;
+      z-index: 110;
+      display: block;
+      height: var(--bottom-nav-height);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      box-shadow: 0 -6px 20px rgba(15, 23, 42, .07);
+      transition: transform .2s ease .1s;
+    }
+
+    .dark .bottom-nav {
+      box-shadow: 0 -6px 20px rgba(0, 0, 0, .35);
+    }
+
+    /* Beri ruang untuk keyboard layar saat mengisi formulir. */
+    body:has(main :is(input:not([type='checkbox'], [type='radio']), textarea):focus) .bottom-nav {
+      transform: translateY(calc(100% + 24px));
+    }
+
+    /* Tanpa backdrop-filter, panel menu bisa menempel ke layar, bukan ke header. */
+    #siteHeader {
+      backdrop-filter: none;
+      -webkit-backdrop-filter: none;
+      background: var(--bg);
+    }
+
+    .bottom-nav__list {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      height: 64px;
+      max-width: 520px;
+      margin: 0 auto;
+      padding: 0 4px;
+      list-style: none;
+    }
+
+    .bottom-nav__item {
+      position: relative;
+      display: flex;
+      width: 100%;
+      height: 100%;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text-muted);
+      font: 500 .6875rem/1 'Inter', system-ui, sans-serif;
+      text-decoration: none;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .bottom-nav__icon {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 48px;
+      height: 28px;
+      border-radius: 10px;
+      transition: background-color .18s, color .18s;
+    }
+
+    .bottom-nav__item:active .bottom-nav__icon {
+      background: var(--surface-muted);
+    }
+
+    .bottom-nav__item.is-active {
+      color: var(--link);
+      font-weight: 700;
+    }
+
+    .bottom-nav__item.is-active .bottom-nav__icon {
+      background: rgba(21, 93, 172, .12);
+    }
+
+    .dark .bottom-nav__item.is-active .bottom-nav__icon {
+      background: rgba(125, 184, 232, .16);
+    }
+
+    .bottom-nav__item:focus-visible {
+      outline-offset: -4px;
+      border-radius: 12px;
+    }
+
+    /* Live: tombol berbentuk layar TV seperti pada logo. */
+    .bottom-nav__item--live .bottom-nav__icon,
+    .dark .bottom-nav__item--live .bottom-nav__icon,
+    .bottom-nav__item--live.is-active .bottom-nav__icon,
+    .dark .bottom-nav__item--live.is-active .bottom-nav__icon {
+      width: 54px;
+      height: 40px;
+      margin-top: -12px;
+      border-radius: 12px;
+      background: #155DAC;
+      color: #fff;
+      box-shadow: 0 0 0 4px var(--surface), 0 6px 14px rgba(21, 93, 172, .3);
+    }
+
+    .bottom-nav__on-air {
+      position: absolute;
+      top: -5px;
+      right: -5px;
+      width: 13px;
+      height: 13px;
+      border: 2px solid var(--surface);
+      border-radius: 50%;
+      background: #DC2626;
+    }
+
+    /* Panel menu menjadi lembar bawah yang muncul dari balik navigasi. */
+    .nav-burger {
+      display: none;
+    }
+
+    .nav-mobile {
+      position: fixed;
+      right: 0;
+      bottom: var(--bottom-nav-height);
+      left: 0;
+      z-index: 2;
+      max-height: calc(100dvh - var(--bottom-nav-height) - 72px);
+      padding: 8px 16px 12px;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      border-radius: 20px 20px 0 0;
+      background: var(--surface);
+      transform: translateY(105%);
+      transition: transform .28s cubic-bezier(.22, 1, .36, 1), visibility 0s .28s;
+    }
+
+    .nav-mobile.open {
+      max-height: calc(100dvh - var(--bottom-nav-height) - 72px);
+      transform: none;
+      transition-delay: 0s;
+    }
+
+    .nav-mobile__list {
+      margin-top: 0;
+      border-top: 0;
+    }
+
+    /* Sudah tersedia langsung di navigasi bawah. */
+    .nav-mobile__link--in-bar {
+      display: none;
+    }
+
+    .nav-scrim {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      display: block;
+      background: rgba(7, 17, 31, .55);
+      opacity: 0;
+      visibility: hidden;
+      transition: opacity .2s, visibility 0s .2s;
+    }
+
+    .nav-mobile-open .nav-scrim {
+      opacity: 1;
+      visibility: visible;
+      transition-delay: 0s;
+    }
+
+    .nav-mobile-open {
+      overflow: hidden;
+    }
+
+    /* Tombol kembali ke atas melayang di atas navigasi; statistik menjadi bagian akhir footer. */
+    .pub-floating-dock {
+      position: static;
+      align-items: center;
+      padding: 4px 16px 24px;
+      background: #0B1730;
+      pointer-events: auto;
+    }
+
+    .pub-floating-actions {
+      position: fixed;
+      right: 12px;
+      right: max(12px, env(safe-area-inset-right));
+      bottom: calc(var(--bottom-nav-height) + 12px);
+      z-index: 40;
+      pointer-events: none;
+    }
+
+    .pub-fab--instagram {
+      display: none;
+    }
+
+    .pub-floating-dock .visitor-widget__panel {
+      right: auto;
+      bottom: calc(100% + 8px);
+      left: 50%;
+      width: 220px;
+      margin-left: -110px;
+      transform-origin: bottom center;
+    }
+
+    .pub-footer {
+      padding: 48px 0 20px;
+    }
+  }
+
+  @media print {
+    .bottom-nav,
+    .pub-floating-dock {
+      display: none !important;
+    }
+  }
+
   /* ---- FOCUS VISIBLE ---- */
   :focus-visible {
-    outline: 2px solid #155DAC;
+    outline: 2px solid var(--link);
     outline-offset: 3px;
     border-radius: 4px;
   }
@@ -11660,7 +12032,7 @@
 }
 
 .public-live-card__title a:hover {
-  color: #155DAC;
+  color: var(--link);
 }
 
 .public-live-thumb {
@@ -11782,7 +12154,7 @@
 }
 
 .public-live-featured__title a:hover {
-  color: #155DAC;
+  color: var(--link);
 }
 
 .public-live-tabs {
@@ -11828,7 +12200,7 @@
 }
 
 .public-live-tab.is-active .public-live-tab__count {
-  background: rgba(255, 255, 255, .22);
+  background: rgba(7, 17, 31, .28);
 }
 
 .public-live-clamp-2 {
@@ -11920,7 +12292,7 @@
   padding: .2rem .6rem;
   border-radius: 999px;
   background: rgba(21, 93, 172, .1);
-  color: #155dac;
+  color: var(--link);
   width: fit-content;
 }
 
@@ -11956,7 +12328,7 @@
   justify-content: center;
   flex-shrink: 0;
   background: rgba(21, 93, 172, .1);
-  color: #155dac;
+  color: var(--link);
 }
 
 .public-live-description {

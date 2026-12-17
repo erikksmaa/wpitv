@@ -26,7 +26,7 @@
                                 {{ Str::upper(Str::substr($news->author_display_name, 0, 1)) }}
                             </div>
                             <div>
-                                <span class="text-[10px] text-[var(--text-faint)] block leading-none">Penulis</span>
+                                <span class="text-[11px] text-[var(--text-faint)] block leading-none">Penulis</span>
                                 <span class="font-semibold text-[var(--text-primary)]" itemprop="name">
                                     {{ $news->author_display_name }}
                                 </span>

@@ -29,7 +29,7 @@
 
                 <!-- Right: Details -->
                 <div class="md:col-span-8 lg:col-span-9 flex flex-col">
-                    <div class="hero-eyebrow !mb-3">
+                    <div class="hero-eyebrow self-start !mb-3">
                         <span class="w-1.5 h-1.5 rounded-full bg-brand-blue" aria-hidden="true"></span>
                         Program Acara
                     </div>
@@ -234,7 +234,7 @@
                     </a>
                 </div>
 
-                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-6">
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-6">
                     @foreach($otherPrograms as $other)
                         <article class="bg-[var(--surface)] border border-[var(--border)] rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-all duration-300 flex flex-col group hover:-translate-y-1">
                             <a href="{{ route('program.show', $other->slug) }}" class="block aspect-[3/4] overflow-hidden relative bg-[var(--surface-muted)]">

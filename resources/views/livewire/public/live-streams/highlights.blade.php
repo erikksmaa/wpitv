@@ -19,7 +19,7 @@
                 <p class="font-medium text-[var(--text-primary)] mb-1">Informasi Live Streaming belum dapat dimuat</p>
                 <p class="text-sm text-[var(--text-muted)]">Silakan muat ulang halaman atau buka halaman Live Streaming.</p>
             </div>
-        @elseif($isHome)
+        @elseif($isHome || collect($liveHighlights['groups'])->every(fn ($items) => $items->isEmpty()))
             @php($groupLabel = array_key_first($liveHighlights['groups']))
             @php($items = $groupLabel ? $liveHighlights['groups'][$groupLabel] : collect())
             @php($featured = $items->first())

@@ -8,7 +8,7 @@
             @if ($paginator->onFirstPage())
                 <span class="public-pagination__step is-disabled" aria-disabled="true">← <span>Sebelumnya</span></span>
             @else
-                <button type="button" class="public-pagination__step" wire:click="previousPage('{{ $paginator->getPageName() }}')" wire:loading.attr="disabled" rel="prev">← <span>Sebelumnya</span></button>
+                <button type="button" class="public-pagination__step" wire:click="previousPage('{{ $paginator->getPageName() }}')" wire:loading.attr="disabled" rel="prev" aria-label="Halaman sebelumnya">← <span>Sebelumnya</span></button>
             @endif
             <span class="public-pagination__mobile-status">Halaman {{ $paginator->currentPage() }} dari {{ $paginator->lastPage() }}</span>
             <div class="public-pagination__pages" aria-label="Nomor halaman">
@@ -28,7 +28,7 @@
                 @endforeach
             </div>
             @if ($paginator->hasMorePages())
-                <button type="button" class="public-pagination__step" wire:click="nextPage('{{ $paginator->getPageName() }}')" wire:loading.attr="disabled" rel="next"><span>Berikutnya</span> →</button>
+                <button type="button" class="public-pagination__step" wire:click="nextPage('{{ $paginator->getPageName() }}')" wire:loading.attr="disabled" rel="next" aria-label="Halaman berikutnya"><span>Berikutnya</span> →</button>
             @else
                 <span class="public-pagination__step is-disabled" aria-disabled="true"><span>Berikutnya</span> →</span>
             @endif

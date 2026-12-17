@@ -15,16 +15,36 @@ import './bootstrap';
       root.classList.remove('dark');
       root.setAttribute('data-theme', 'light');
     }
-    localStorage.setItem(THEME_KEY, theme);
+    document.getElementById('themeToggle')?.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
   }
 
-  // Initialize theme
-  const savedTheme = localStorage.getItem(THEME_KEY);
-  if (savedTheme === 'dark' || savedTheme === 'light') {
-    applyTheme(savedTheme);
-  } else {
-    const prefersDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
-    applyTheme(prefersDark ? 'dark' : 'light');
+  // public/js/public-theme-init.js menerapkan tema awal; hanya pilihan pengguna yang disimpan.
+  applyTheme(root.classList.contains('dark') ? 'dark' : 'light');
+
+  function navToggles() {
+    return document.querySelectorAll('[data-nav-toggle]');
+  }
+
+  // Satu panel dipakai oleh tombol burger (tablet) dan tombol Menu di navigasi bawah (ponsel).
+  function setNavPanel(open) {
+    const panel = document.getElementById('mobilePanel');
+    if (!panel) return;
+
+    panel.classList.toggle('open', open);
+    panel.setAttribute('aria-hidden', open ? 'false' : 'true');
+    document.body.classList.toggle('nav-mobile-open', open);
+    navToggles().forEach(function (toggle) {
+      toggle.classList.toggle('open', open);
+      toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+    });
+
+    if (!open) {
+      panel.querySelectorAll('[data-tvclub-mobile]').forEach(function (accordion) {
+        accordion.classList.remove('is-open');
+        accordion.querySelector('[data-tvclub-mobile-trigger]')?.setAttribute('aria-expanded', 'false');
+        accordion.querySelector('[data-tvclub-mobile-menu]')?.setAttribute('aria-hidden', 'true');
+      });
+    }
   }
 
   let floatingScrollBound = false;
@@ -77,12 +97,7 @@ import './bootstrap';
       }
 
       function openSearch() {
-        const mobilePanel = document.getElementById('mobilePanel');
-        const burgerButton = document.getElementById('burgerBtn');
-        mobilePanel?.classList.remove('open');
-        burgerButton?.classList.remove('open');
-        burgerButton?.setAttribute('aria-expanded', 'false');
-        mobilePanel?.setAttribute('aria-hidden', 'true');
+        setNavPanel(false);
 
         globalSearch.classList.add('is-open');
         globalSearch.setAttribute('aria-hidden', 'false');
@@ -308,7 +323,9 @@ import './bootstrap';
       themeBtn.dataset.bound = 'true';
       themeBtn.addEventListener('click', function () {
         const isDark = root.classList.contains('dark') || root.getAttribute('data-theme') === 'dark';
-        applyTheme(isDark ? 'light' : 'dark');
+        const next = isDark ? 'light' : 'dark';
+        applyTheme(next);
+        try { localStorage.setItem(THEME_KEY, next); } catch { /* Penyimpanan bisa tidak tersedia. */ }
       });
     }
 
@@ -368,30 +385,39 @@ import './bootstrap';
     });
 
     // ===================== MOBILE MENU =====================
-    const burger = document.getElementById('burgerBtn');
     const mPanel = document.getElementById('mobilePanel');
-    if (burger && mPanel && !burger.dataset.bound) {
-      burger.dataset.bound = 'true';
-      burger.addEventListener('click', function () {
-        const open = mPanel.classList.toggle('open');
-        burger.classList.toggle('open', open);
-        burger.setAttribute('aria-expanded', open ? 'true' : 'false');
-        mPanel.setAttribute('aria-hidden', open ? 'false' : 'true');
-        if (!open) {
-          mPanel.querySelectorAll('[data-tvclub-mobile]').forEach(function (accordion) {
-            accordion.classList.remove('is-open');
-            accordion.querySelector('[data-tvclub-mobile-trigger]')?.setAttribute('aria-expanded', 'false');
-            accordion.querySelector('[data-tvclub-mobile-menu]')?.setAttribute('aria-hidden', 'true');
-          });
+    if (mPanel && mPanel.dataset.bound !== 'true') {
+      mPanel.dataset.bound = 'true';
+      let lastToggle = null;
+
+      navToggles().forEach(function (toggle) {
+        toggle.addEventListener('click', function () {
+          const open = !mPanel.classList.contains('open');
+          lastToggle = toggle;
+          setNavPanel(open);
+          // Tombol Menu ada di akhir dokumen, jadi fokus dipindah ke panel.
+          if (open) {
+            Array.from(mPanel.querySelectorAll('a'))
+              .find((link) => link.getClientRects().length > 0)
+              ?.focus({ preventScroll: true });
+          }
+        });
+      });
+
+      document.querySelector('[data-nav-scrim]')?.addEventListener('click', function () {
+        setNavPanel(false);
+      });
+
+      document.addEventListener('keydown', function (event) {
+        if (event.key === 'Escape' && mPanel.classList.contains('open')) {
+          setNavPanel(false);
+          lastToggle?.focus();
         }
       });
 
-      mPanel.querySelectorAll('a').forEach(function (a) {
-        a.addEventListener('click', function () {
-          mPanel.classList.remove('open');
-          burger.classList.remove('open');
-          burger.setAttribute('aria-expanded', 'false');
-          mPanel.setAttribute('aria-hidden', 'true');
+      mPanel.querySelectorAll('a').forEach(function (link) {
+        link.addEventListener('click', function () {
+          setNavPanel(false);
         });
       });
     }
